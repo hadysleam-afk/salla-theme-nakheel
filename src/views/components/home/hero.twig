@@ -31,9 +31,24 @@
   {% if component.show_badges %}
     <div class="nk-container">
       <ul class="nk-badges">
-        <li class="nk-badges__item"><span class="nk-badges__icon">↺</span> استرجاع خلال ١٤ يوم</li>
-        <li class="nk-badges__item"><span class="nk-badges__icon">⛟</span> توصيل ٢-٤ أيام</li>
-        <li class="nk-badges__item"><span class="nk-badges__icon">✓</span> دفع عند الاستلام متاح</li>
+        <li class="nk-badges__item">
+          <span class="nk-badges__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9a8 8 0 1 1 2.3 5.6" stroke-linecap="round"/><path d="M4 4v5h5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          استرجاع خلال ١٤ يوم
+        </li>
+        <li class="nk-badges__item">
+          <span class="nk-badges__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7h11v9H2z" stroke-linejoin="round"/><path d="M13 10h4l3 3v3h-7z" stroke-linejoin="round"/><circle cx="6" cy="18" r="1.7"/><circle cx="17" cy="18" r="1.7"/></svg>
+          </span>
+          توصيل ٢-٤ أيام
+        </li>
+        <li class="nk-badges__item">
+          <span class="nk-badges__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12.5 9.5 18 20 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          دفع عند الاستلام متاح
+        </li>
       </ul>
     </div>
   {% endif %}
