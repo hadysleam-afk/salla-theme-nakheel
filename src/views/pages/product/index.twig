@@ -1,0 +1,57 @@
+{#
+  Product listing: category, brand, search results and "all products" all land
+  here (page.slug tells the platform which source to load).
+
+  The grid itself is <salla-products-list>: it owns paging, sorting, filters and
+  the add-to-cart flow, so the theme never re-implements commerce.
+#}
+{% extends "layouts.master" %}
+
+{% block content %}
+  <div class="nk-container">
+    <nav class="nk-breadcrumb" aria-label="{{ trans('common.breadcrumb') ?? 'مسار التنقل' }}">
+      <salla-breadcrumb></salla-breadcrumb>
+    </nav>
+
+    <div class="nk-listing__head">
+      <h1 class="nk-page-title" id="page-main-title">{{ page.title|raw }}</h1>
+
+      <div class="nk-listing__tools">
+        {% if filters %}
+          <button type="button" class="nk-btn nk-btn--ghost nk-listing__filter" data-nk-filters>
+            <i class="sicon-filter" aria-hidden="true"></i>
+            {{ trans('pages.categories.filters') ?? 'فلترة' }}
+          </button>
+        {% endif %}
+
+        {% if sort_options|length %}
+          <label class="nk-listing__sort">
+            <span>{{ trans('pages.categories.sorting') ?? 'ترتيب' }}</span>
+            <select class="nk-select" id="product-filter" aria-label="{{ trans('pages.categories.sorting') ?? 'ترتيب' }}">
+              {% for sort in sort_options %}
+                <option value="{{ sort.id }}" {{ sort.is_selected ? 'selected' : '' }}>{{ sort.name }}</option>
+              {% endfor %}
+            </select>
+          </label>
+        {% endif %}
+      </div>
+    </div>
+
+    {% hook 'product:index.items.start' %}
+
+    {% set sort_list = sort_options|default([]) %}
+    {% set first_sort = sort_list|first %}
+    {% set has_selected_sort = sort_list|filter(sort => sort.is_selected)|length %}
+    {% set fallback_sort = (sort_list|length and not has_selected_sort and first_sort.id != 'ourSuggest') ? first_sort.id : '' %}
+
+    <salla-products-list
+      source="{{ page.slug }}"
+      source-value="{{ page.id }}"
+      sort-by="{{ fallback_sort }}"
+      {{ filters ? 'filters-Results' : '' }}
+      class="nk-listing__grid">
+    </salla-products-list>
+
+    {% hook 'product:index.items.end' %}
+  </div>
+{% endblock %}

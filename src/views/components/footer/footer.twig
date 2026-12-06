@@ -1,0 +1,50 @@
+{#
+  Footer — store identity, quick links, contact, social, trust badges, VAT.
+  The dark variant is a theme setting so the merchant can keep a light storefront
+  and still get a grounded footer.
+#}
+<footer class="nk-footer {{ theme.settings.get('footer_is_dark', true) ? 'nk-footer--dark' : 'nk-footer--light' }}" data-testid="store-footer">
+  <div class="nk-container nk-footer__grid">
+
+    <div class="nk-footer__brand">
+      <p class="nk-footer__name">{{ store.name }}</p>
+      {% if store.description %}
+        <div class="nk-footer__desc">{{ store.description|raw }}</div>
+      {% endif %}
+      <salla-social data-testid="store-footer-social"></salla-social>
+    </div>
+
+    <div class="nk-footer__col">
+      <h2 class="nk-footer__title">{{ trans('common.links') ?? 'روابط سريعة' }}</h2>
+      <salla-menu source="footer" data-testid="store-footer-menu"></salla-menu>
+    </div>
+
+    <div class="nk-footer__col">
+      <h2 class="nk-footer__title">{{ trans('common.contact') ?? 'تواصل معنا' }}</h2>
+      <ul class="nk-footer__list">
+        {% if store.contacts.mobile %}<li><a href="tel:{{ store.contacts.mobile }}">{{ store.contacts.mobile }}</a></li>{% endif %}
+        {% if store.contacts.email %}<li><a href="mailto:{{ store.contacts.email }}">{{ store.contacts.email }}</a></li>{% endif %}
+        {% if store.contacts.whatsapp %}
+          <li><a href="https://wa.me/{{ store.contacts.whatsapp }}" rel="noopener">WhatsApp</a></li>
+        {% endif %}
+      </ul>
+    </div>
+
+    <div class="nk-footer__col nk-footer__col--trust">
+      <h2 class="nk-footer__title">{{ trans('common.payments') ?? 'الدفع والتوصيل' }}</h2>
+      <salla-trust-badges></salla-trust-badges>
+      {% if store.settings.tax.number %}
+        <p class="nk-footer__tax">{{ trans('common.tax_number') ?? 'الرقم الضريبي' }}: {{ store.settings.tax.number }}</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="nk-footer__bar">
+    <div class="nk-container nk-footer__bar-inner">
+      <span>{{ store.name }} © {{ 'now'|date('Y') }}</span>
+      {% if theme.settings.get('footer_note') %}
+        <span class="nk-footer__note">{{ theme.settings.get('footer_note') }}</span>
+      {% endif %}
+    </div>
+  </div>
+</footer>

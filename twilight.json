@@ -1,0 +1,199 @@
+{
+  "name": {
+    "ar": "نخيل",
+    "en": "Nakheel"
+  },
+  "description": {
+    "ar": "ثيم متجر عربي RTL بتصميم هادئ وواضح: ألوان رملية وأخضر غامق، شبكة منتجات مريحة للعين، وصفحة منتج تركّز على الصورة والسعر وزر الشراء.",
+    "en": "An Arabic-first RTL storefront theme: calm sand-and-green palette, comfortable product grid, and a product page that keeps image, price and buy button in focus."
+  },
+  "repository": "https://github.com/hadysleam-afk/salla-theme-nakheel",
+  "support_url": "https://github.com/hadysleam-afk/salla-theme-nakheel/issues",
+  "author_email": "hadysleam@gmail.com",
+  "features": [
+    "color",
+    "fonts",
+    "breadcrumb",
+    "filters",
+    "unite-cards-height",
+    "component-hero",
+    "component-categories-strip",
+    "component-product-showcase"
+  ],
+  "settings": [
+    {
+      "type": "boolean",
+      "id": "topbar_enabled",
+      "label": "إظهار الشريط العلوي",
+      "description": "شريط رقيق فوق الهيدر للرسائل القصيرة (شحن مجاني، خصم، رقم الدعم).",
+      "format": "switch",
+      "value": true,
+      "selected": true
+    },
+    {
+      "type": "string",
+      "id": "topbar_text",
+      "label": "نص الشريط العلوي",
+      "format": "text",
+      "value": "شحن مجاني للطلبات فوق ٥٠٠ ج.م"
+    },
+    {
+      "type": "boolean",
+      "id": "header_sticky",
+      "label": "تثبيت الهيدر عند التمرير",
+      "format": "switch",
+      "value": true,
+      "selected": true
+    },
+    {
+      "type": "boolean",
+      "id": "header_search_enabled",
+      "label": "إظهار البحث في الهيدر",
+      "format": "switch",
+      "value": true,
+      "selected": true
+    },
+    {
+      "type": "boolean",
+      "id": "product_card_show_rating",
+      "label": "إظهار التقييم على كارت المنتج",
+      "format": "switch",
+      "value": true,
+      "selected": true
+    },
+    {
+      "type": "boolean",
+      "id": "footer_is_dark",
+      "label": "فوتر داكن",
+      "format": "switch",
+      "value": true,
+      "selected": true
+    },
+    {
+      "type": "boolean",
+      "id": "product_page_sticky_buy",
+      "label": "زر شراء ثابت أسفل الشاشة في الموبايل (صفحة المنتج)",
+      "format": "switch",
+      "value": true,
+      "selected": true
+    },
+    {
+      "type": "string",
+      "id": "footer_note",
+      "label": "سطر أسفل الفوتر",
+      "format": "text",
+      "value": "جميع الأسعار تشمل ضريبة القيمة المضافة"
+    }
+  ],
+  "components": [
+    {
+      "key": "5f1d2b0e-9a71-4c2e-8d43-6b1f0c7a2e11",
+      "title": {
+        "ar": "بانر رئيسي",
+        "en": "Hero banner"
+      },
+      "icon": "sicon-image",
+      "path": "home.hero",
+      "is_default": true,
+      "fields": [
+        {
+          "type": "string",
+          "id": "title",
+          "label": "العنوان",
+          "format": "text",
+          "value": "كل اللي بيتجرّب مرة، بيفضل معاك"
+        },
+        {
+          "type": "string",
+          "id": "subtitle",
+          "label": "السطر التاني",
+          "format": "text",
+          "value": "تشكيلة مختارة بعناية، وتوصيل لكل المحافظات في ٢-٤ أيام."
+        },
+        {
+          "type": "string",
+          "id": "cta_text",
+          "label": "نص الزر",
+          "format": "text",
+          "value": "اتفرج على الجديد"
+        },
+        {
+          "type": "string",
+          "id": "cta_url",
+          "label": "رابط الزر",
+          "format": "text",
+          "value": "/"
+        },
+        {
+          "type": "boolean",
+          "id": "show_badges",
+          "label": "إظهار شارات الثقة تحت البانر",
+          "format": "switch",
+          "value": true,
+          "selected": true
+        }
+      ]
+    },
+    {
+      "key": "2a7c4d19-3f8b-4e61-b0d5-9c8e5a1b7f34",
+      "title": {
+        "ar": "شرائط الأقسام",
+        "en": "Categories strip"
+      },
+      "icon": "sicon-layout-grid-rearrange",
+      "path": "home.categories-strip",
+      "is_default": true,
+      "fields": [
+        {
+          "type": "string",
+          "id": "title",
+          "label": "عنوان القسم",
+          "format": "text",
+          "value": "تسوّق حسب القسم"
+        },
+        {
+          "type": "boolean",
+          "id": "show_images",
+          "label": "إظهار صور الأقسام",
+          "format": "switch",
+          "value": true,
+          "selected": true
+        }
+      ]
+    },
+    {
+      "key": "8c3e6f52-1b94-4a7d-9e28-5d0c4b3a6e77",
+      "title": {
+        "ar": "منتجات مختارة",
+        "en": "Product showcase"
+      },
+      "icon": "sicon-list-play",
+      "path": "home.product-showcase",
+      "is_default": true,
+      "fields": [
+        {
+          "type": "string",
+          "id": "title",
+          "label": "عنوان القسم",
+          "format": "text",
+          "value": "الأكثر طلبًا"
+        },
+        {
+          "type": "string",
+          "id": "subtitle",
+          "label": "سطر تحت العنوان",
+          "format": "text",
+          "value": "اللي العملاء بيرجعوا يشتريه تاني"
+        },
+        {
+          "type": "boolean",
+          "id": "show_view_all",
+          "label": "إظهار رابط (شوف الكل)",
+          "format": "switch",
+          "value": true,
+          "selected": true
+        }
+      ]
+    }
+  ]
+}

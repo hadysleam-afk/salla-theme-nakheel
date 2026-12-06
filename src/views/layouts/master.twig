@@ -1,0 +1,68 @@
+{#
+  Nakheel — master layout.
+
+  Variables available in every view (Salla Twilight):
+    store          : store info (name, logo, contacts, social, settings)
+    theme          : theme info + theme.settings.get('key', default)
+    user           : signed-in customer or null
+    page           : current page (title, slug)
+    cart           : cart object (items_count, total)
+
+  Everything visual is driven by CSS custom properties set below, so the
+  merchant's chosen primary color and font flow through the whole theme
+  without touching any component.
+#}
+<!DOCTYPE html>
+<html lang="{{ language.code }}" dir="{{ theme.is_rtl ? 'rtl' : 'ltr' }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="{{ theme.color.primary }}">
+
+  <link rel="preconnect" href="https://cdn.salla.network" crossorigin>
+  <link rel="stylesheet" href="{{ 'app.css' | asset }}">
+  {% if theme.font %}<link rel="stylesheet" href="{{ theme.font.path | cdn }}">{% endif %}
+  <link rel="stylesheet" href="{{ 'fonts/sallaicons.css' | cdn }}">
+
+  <style>
+    :root {
+      --nk-primary: {{ theme.color.primary }};
+      --nk-primary-dark: {{ theme.color.darker(0.18) }};
+      --nk-primary-soft: {{ theme.color.lighter(0.82) }};
+      --nk-on-primary: {{ theme.color.reverse_text }};
+      --nk-font: '{{ theme.font.name }}', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+  </style>
+
+  {% hook 'head:start' %}
+  {% block head_scripts %}{% endblock %}
+  {% hook head %}
+  {% block styles %}{% endblock %}
+</head>
+<body class="nk-body {{ theme.settings.get('header_sticky', true) ? 'nk-has-sticky-header' : '' }}">
+
+  {% if theme.settings.get('topbar_enabled', true) and theme.settings.get('topbar_text') %}
+    <div class="nk-topbar">
+      <div class="nk-container nk-topbar__inner">
+        <span class="nk-topbar__text">{{ theme.settings.get('topbar_text') }}</span>
+        {% if store.settings.is_multilingual or store.settings.currencies_enabled %}
+          <salla-localization-modal show-trigger></salla-localization-modal>
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+
+  {% component 'header.header' %}
+
+  <main id="main" class="nk-main">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% component 'footer.footer' %}
+
+  <salla-cart-toast></salla-cart-toast>
+
+  <script defer src="{{ 'app.js' | asset }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,21 @@
+{#
+  Home component: categories strip.
+
+  Renders the store's main menu (the same tree the header uses) as a
+  horizontally scrollable rail of category chips with an icon slot. Merchants
+  already maintain that menu, so the section stays correct without a second
+  place to configure categories.
+#}
+<section class="nk-cats" component-id="{{ componentId }}" data-testid="store-home-categories">
+  <div class="nk-container">
+    {% if component.title %}
+      <header class="nk-section-head">
+        <h2 class="nk-section-head__title">{{ component.title }}</h2>
+      </header>
+    {% endif %}
+
+    <div class="nk-cats__rail">
+      <salla-menu source="header" class="nk-cats__menu"></salla-menu>
+    </div>
+  </div>
+</section>

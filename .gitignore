@@ -1,0 +1,4 @@
+node_modules/
+public/
+preview/
+.DS_Store

@@ -1,0 +1,47 @@
+{#
+  Header — logo, search, menu, cart, account.
+  Uses Salla web components for anything that talks to the API
+  (salla-search, salla-cart-summary, salla-user-menu, salla-menu) so the theme
+  never re-implements cart or auth logic in JavaScript.
+#}
+<header class="nk-header" data-testid="store-header">
+  <div class="nk-container nk-header__inner">
+
+    <button class="nk-icon-btn nk-header__burger" type="button" data-nk-menu-toggle aria-label="{{ trans('common.menu') ?? 'القائمة' }}">
+      <span class="nk-burger"></span>
+    </button>
+
+    <a href="{{ link('/') }}" class="nk-header__logo" aria-label="{{ store.name }}">
+      {% if store.logo %}
+        <img src="{{ store.logo }}" alt="{{ store.name }}" width="140" height="40" loading="eager">
+      {% else %}
+        <span class="nk-header__logo-text">{{ store.name }}</span>
+      {% endif %}
+    </a>
+
+    <div class="nk-header__search">
+      {% if theme.settings.get('header_search_enabled', true) %}
+        <salla-search placeholder="{{ trans('common.search') ?? 'ابحث عن منتج، قسم، أو ماركة' }}"></salla-search>
+      {% endif %}
+    </div>
+
+    <nav class="nk-header__actions" aria-label="{{ trans('common.account') ?? 'الحساب' }}">
+      <salla-user-menu avatar-only show-trigger></salla-user-menu>
+      <salla-cart-summary class="nk-header__cart">
+        <span slot="icon" class="nk-icon-btn" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M6 6h15l-1.6 9H7.4L6 6Z" stroke-linejoin="round"/>
+            <path d="M6 6 5.2 3H2.5" stroke-linecap="round"/>
+            <circle cx="9" cy="19" r="1.6"/><circle cx="17.5" cy="19" r="1.6"/>
+          </svg>
+        </span>
+      </salla-cart-summary>
+    </nav>
+  </div>
+
+  <div class="nk-navbar" data-nk-menu>
+    <div class="nk-container">
+      <salla-menu source="header" data-testid="store-header-menu"></salla-menu>
+    </div>
+  </div>
+</header>

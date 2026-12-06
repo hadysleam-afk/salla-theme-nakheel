@@ -1,0 +1,12 @@
+{% extends "layouts.customer" %}
+
+{% block inner_content %}
+  {% if orders|length %}
+    <salla-orders data-testid="store-orders-list"></salla-orders>
+  {% else %}
+    <div class="nk-empty">
+      <p>{{ trans('pages.orders.non_orders') ?? 'مفيش طلبات لسه' }}</p>
+      <a class="nk-btn nk-btn--ghost" href="{{ link('/') }}">{{ trans('pages.cart.continue_shopping') ?? 'ابدأ التسوّق' }}</a>
+    </div>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "layouts.master" %}
+
+{% block content %}
+  <div class="nk-container">
+    <nav class="nk-breadcrumb" aria-label="{{ trans('common.breadcrumb') ?? 'مسار التنقل' }}">
+      <salla-breadcrumb></salla-breadcrumb>
+    </nav>
+    <article class="nk-prose">
+      <h1 class="nk-page-title">{{ page.title }}</h1>
+      {{ page.content|raw }}
+    </article>
+    {% if page.show_comments %}
+      <section class="nk-prose nk-comments">
+        <salla-comments source="page" source-value="{{ page.id }}"></salla-comments>
+      </section>
+    {% endif %}
+  </div>
+{% endblock %}

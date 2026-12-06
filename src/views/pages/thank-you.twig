@@ -1,0 +1,20 @@
+{#
+  Thank-you page after a successful order. Every block is a Salla component:
+  order header, payment method, shipping/branch, rewards, next-order coupon.
+#}
+{% extends "layouts.master" %}
+
+{% block content %}
+  <div class="nk-container">
+    <salla-thank-you-header></salla-thank-you-header>
+    <salla-thank-you-page></salla-thank-you-page>
+    <div class="nk-thanks__blocks">
+      <salla-order-payment></salla-order-payment>
+      <salla-order-shipments></salla-order-shipments>
+      <salla-order-branch></salla-order-branch>
+      <salla-order-rewards></salla-order-rewards>
+      <salla-next-order-coupon></salla-next-order-coupon>
+    </div>
+    <salla-contacts></salla-contacts>
+  </div>
+{% endblock %}

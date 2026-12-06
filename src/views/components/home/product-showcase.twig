@@ -1,0 +1,35 @@
+{#
+  Home component: product showcase.
+
+  Delegates the product data, add-to-cart and quick view to Salla's own
+  <salla-products-slider> element: the theme owns layout and typography, the
+  platform owns the cart logic. `source="latest"` is the platform's newest
+  products feed, so the section is never empty on a new store.
+#}
+<section class="nk-showcase" component-id="{{ componentId }}" data-testid="store-home-showcase">
+  <div class="nk-container">
+    <header class="nk-section-head">
+      <div>
+        <h2 class="nk-section-head__title">{{ component.title }}</h2>
+        {% if component.subtitle %}
+          <p class="nk-section-head__subtitle">{{ component.subtitle }}</p>
+        {% endif %}
+      </div>
+      {% if component.show_view_all %}
+        <a class="nk-section-head__link" href="{{ link('products') }}">
+          شوف الكل
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M10 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      {% endif %}
+    </header>
+
+    <salla-products-slider
+      source="latest"
+      source-value="8"
+      data-testid="store-home-showcase-slider"
+      class="nk-showcase__slider">
+    </salla-products-slider>
+  </div>
+</section>

@@ -1,0 +1,11 @@
+{#
+  Home page.
+  `{% component home %}` renders the components the merchant arranged in the
+  store dashboard, in their order, using the custom components this theme
+  registers in twilight.json (hero, categories strip, product showcase).
+#}
+{% extends "layouts.master" %}
+
+{% block content %}
+  {% component home %}
+{% endblock %}

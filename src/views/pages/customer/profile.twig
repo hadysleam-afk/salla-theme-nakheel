@@ -1,0 +1,10 @@
+{% extends "layouts.customer" %}
+
+{% block inner_content %}
+  <div class="nk-profile">
+    <salla-user-settings></salla-user-settings>
+    {% if store.settings.auth.is_email_required or store.settings.auth.mobile_allowed %}
+      <salla-verify></salla-verify>
+    {% endif %}
+  </div>
+{% endblock %}

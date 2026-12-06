@@ -1,0 +1,67 @@
+{#
+  Cart page.
+
+  Quantity changes and removals go through the platform's form handler
+  (`salla.form.onChange`), which posts the item form to the cart endpoint and
+  re-renders. Totals, coupons, offers and the checkout button are Salla
+  components, so pricing rules (tax, shipping, offers) are never duplicated here.
+#}
+{% extends "layouts.master" %}
+
+{% block content %}
+  <div class="nk-container">
+    <nav class="nk-breadcrumb" aria-label="{{ trans('common.breadcrumb') ?? 'مسار التنقل' }}">
+      <salla-breadcrumb></salla-breadcrumb>
+    </nav>
+
+    <h1 class="nk-page-title">{{ page.title }}</h1>
+
+    {% if cart.items|length %}
+      <div class="nk-cart">
+        <div class="nk-cart__items">
+          {% for item in cart.items %}
+            <form onchange="salla.form.onChange('cart.updateItem', event)" id="item-{{ item.id }}" class="nk-cart__row">
+              <input type="hidden" name="id" value="{{ item.id }}">
+
+              <a href="{{ item.url }}" class="nk-cart__thumb">
+                <img src="{{ item.product_image }}" alt="{{ item.product_name }}" loading="{{ loop.first ? 'eager' : 'lazy' }}" width="96" height="96">
+              </a>
+
+              <div class="nk-cart__info">
+                <a href="{{ item.url }}" class="nk-cart__name">{{ item.product_name }}</a>
+                <p class="nk-cart__price">{{ item.price|money }}</p>
+                {% if not item.is_available %}
+                  <p class="nk-cart__warn">{{ trans('pages.cart.item_not_available') ?? 'المنتج ده مش متاح حاليًا' }}</p>
+                {% endif %}
+              </div>
+
+              <div class="nk-cart__qty">
+                <salla-quantity-input name="quantity" value="{{ item.quantity }}" max="99" {% if item.is_hidden_quantity %}hidden{% endif %}></salla-quantity-input>
+              </div>
+
+              <p class="nk-cart__total">{{ item.total|money }}</p>
+
+              <button type="button" class="nk-cart__remove" aria-label="{{ trans('common.remove') ?? 'حذف' }}"
+                      onclick="salla.cart.deleteItem('{{ item.id }}')">×</button>
+            </form>
+          {% endfor %}
+        </div>
+
+        <aside class="nk-cart__aside">
+          <salla-cart-summary-card></salla-cart-summary-card>
+          {% if store.settings.cart.apply_coupon_enabled %}
+            <salla-cart-coupons></salla-cart-coupons>
+          {% endif %}
+          <a class="nk-btn nk-btn--primary nk-cart__checkout" href="{{ link('checkout') }}">
+            {{ trans('pages.cart.complete_order') ?? 'إتمام الطلب' }}
+          </a>
+        </aside>
+      </div>
+    {% else %}
+      <div class="nk-empty">
+        <p>{{ trans('pages.cart.empty') ?? 'السلة فاضية' }}</p>
+        <a class="nk-btn nk-btn--ghost" href="{{ link('/') }}">{{ trans('pages.cart.continue_shopping') ?? 'كمّل تسوّق' }}</a>
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}

@@ -1,0 +1,34 @@
+{#
+  Customer account layout: sidebar navigation + content area.
+  Child templates fill {% block inner_content %}.
+#}
+{% extends "layouts.master" %}
+
+{% block content %}
+  <div class="nk-container nk-account">
+    <aside class="nk-account__side">
+      <div class="nk-account__hello">
+        <span class="nk-account__avatar" aria-hidden="true">{{ user.first_name|first }}</span>
+        <div>
+          <p class="nk-account__name">{{ user.first_name }} {{ user.last_name }}</p>
+          <p class="nk-account__meta">{{ user.email ?? user.mobile }}</p>
+        </div>
+      </div>
+      <nav class="nk-account__nav" aria-label="{{ trans('pages.customer.nav') ?? 'حسابي' }}">
+        <a href="{{ link('customer.profile') }}">{{ trans('pages.customer.profile') ?? 'بياناتي' }}</a>
+        <a href="{{ link('customer.orders') }}">{{ trans('pages.customer.orders') ?? 'طلباتي' }}</a>
+        <a href="{{ link('customer.wishlist') }}">{{ trans('pages.customer.wishlist') ?? 'المفضلة' }}</a>
+        {% if user.can_access_wallet %}
+          <a href="{{ link('customer.wallet') }}">{{ trans('pages.customer.wallet') ?? 'محفظتي' }}</a>
+        {% endif %}
+        <a href="{{ link('customer.notifications') }}">{{ trans('pages.customer.notifications') ?? 'الإشعارات' }}</a>
+        <a href="{{ link('logout') }}" class="nk-account__logout">{{ trans('common.logout') ?? 'خروج' }}</a>
+      </nav>
+    </aside>
+
+    <section class="nk-account__main">
+      <h1 class="nk-page-title">{{ page.title }}</h1>
+      {% block inner_content %}{% endblock %}
+    </section>
+  </div>
+{% endblock %}

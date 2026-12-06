@@ -1,0 +1,11 @@
+# Render Blueprint — static preview of the theme design (free plan, no secrets).
+services:
+  - type: web
+    name: nakheel-theme-preview
+    runtime: static
+    plan: free
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./preview
+    envVars:
+      - key: NODE_VERSION
+        value: 22.23.5

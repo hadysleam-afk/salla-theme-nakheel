@@ -1,0 +1,40 @@
+{#
+  Home component: hero banner.
+
+  `component` holds the merchant's values for the fields declared in
+  twilight.json under this component's key. `componentId` is a stable id used
+  for anchors; `position` is the block order on the page.
+#}
+<section class="nk-hero" component-id="{{ componentId }}" data-testid="store-home-hero">
+  <div class="nk-container nk-hero__inner">
+    <div class="nk-hero__copy">
+      <h1 class="nk-hero__title">{{ component.title }}</h1>
+      {% if component.subtitle %}
+        <p class="nk-hero__subtitle">{{ component.subtitle }}</p>
+      {% endif %}
+      {% if component.cta_text %}
+        <a class="nk-btn nk-btn--primary" href="{{ component.cta_url ?: link('/') }}">
+          {{ component.cta_text }}
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M14 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      {% endif %}
+    </div>
+
+    <div class="nk-hero__art" aria-hidden="true">
+      <span class="nk-hero__blob"></span>
+      <span class="nk-hero__ring"></span>
+    </div>
+  </div>
+
+  {% if component.show_badges %}
+    <div class="nk-container">
+      <ul class="nk-badges">
+        <li class="nk-badges__item"><span class="nk-badges__icon">↺</span> استرجاع خلال ١٤ يوم</li>
+        <li class="nk-badges__item"><span class="nk-badges__icon">⛟</span> توصيل ٢-٤ أيام</li>
+        <li class="nk-badges__item"><span class="nk-badges__icon">✓</span> دفع عند الاستلام متاح</li>
+      </ul>
+    </div>
+  {% endif %}
+</section>
