@@ -5,6 +5,8 @@
 **معاينة التصميم (٦ صفحات):** https://nakheel-theme-preview.onrender.com
 **الريبو:** https://github.com/hadysleam-afk/salla-theme-nakheel
 
+> **ملف مذاكرة المشروع:** [`docs/STUDY-GUIDE.md`](docs/STUDY-GUIDE.md) (ونسخة PDF جنبه) — شجرة الملفات، إزاي الثيم بيتحمّل في سلة، الـ tokens، الخط، الـ JS، وإزاي تضيف قسم جديد.
+
 > الشرح الهندسي الكامل (ليه كل اختيار، الأركيتكشر، الأمان، ١٦ خطأ شائع، وأهم ٣٠ سطر مشروحين) في [`docs/شرح-سينيور.md`](docs/شرح-سينيور.md).
 
 ---

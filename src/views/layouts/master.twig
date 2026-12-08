@@ -26,6 +26,11 @@
 
   <style>
     :root {
+      /* the merchant's brand color, mapped onto the tokens the CSS uses */
+      --nk-brand: {{ theme.color.primary }};
+      --nk-brand-dark: {{ theme.color.darker(0.18) }};
+      --nk-brand-soft: {{ theme.color.lighter(0.82) }};
+      --nk-on-brand: {{ theme.color.reverse_text }};
       --nk-primary: {{ theme.color.primary }};
       --nk-primary-dark: {{ theme.color.darker(0.18) }};
       --nk-primary-soft: {{ theme.color.lighter(0.82) }};

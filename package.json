@@ -12,7 +12,8 @@
     "preview": "npm run build && node scripts/serve-preview.mjs"
   },
   "devDependencies": {
-    "esbuild": "^0.27.7"
+    "esbuild": "^0.27.7",
+    "puppeteer-core": "^26.0.0"
   },
   "engines": {
     "node": ">=20"
