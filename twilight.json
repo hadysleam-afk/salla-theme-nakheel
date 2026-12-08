@@ -79,6 +79,14 @@
     },
     {
       "type": "string",
+      "id": "footer_credit",
+      "label": "سطر التوقيع في الفوتر",
+      "description": "سطر صغير في آخر الفوتر. سيبه فاضي لو مش عايزه.",
+      "format": "text",
+      "value": "تصميم وتطوير: هادي سليم"
+    },
+    {
+      "type": "string",
       "id": "footer_note",
       "label": "سطر أسفل الفوتر",
       "format": "text",
@@ -98,24 +106,38 @@
       "fields": [
         {
           "type": "string",
+          "id": "eyebrow",
+          "label": "سطر فوق العنوان",
+          "format": "text",
+          "value": "مجموعة الشتاء · وصل حديثًا"
+        },
+        {
+          "type": "string",
           "id": "title",
           "label": "العنوان",
           "format": "text",
-          "value": "كل اللي بيتجرّب مرة، بيفضل معاك"
+          "value": "قطع منزلية <em>بتتعمل بإيد</em> وتفضل معاك سنين"
         },
         {
           "type": "string",
           "id": "subtitle",
           "label": "السطر التاني",
           "format": "text",
-          "value": "تشكيلة مختارة بعناية، وتوصيل لكل المحافظات في ٢-٤ أيام."
+          "value": "فخار وأقمشة وشمعه من ورش صغيرة، مختارة واحدة واحدة. توصيل لكل المحافظات في ٢-٤ أيام."
+        },
+        {
+          "type": "image",
+          "id": "image",
+          "label": "صورة البانر (اختياري)",
+          "description": "صورة طولية. من غير صورة، البانر بيستخدم خلفية متدرجة جاهزة.",
+          "value": ""
         },
         {
           "type": "string",
           "id": "cta_text",
           "label": "نص الزر",
           "format": "text",
-          "value": "اتفرج على الجديد"
+          "value": "اتفرج على المجموعة"
         },
         {
           "type": "string",
@@ -123,6 +145,20 @@
           "label": "رابط الزر",
           "format": "text",
           "value": "/"
+        },
+        {
+          "type": "string",
+          "id": "secondary_text",
+          "label": "نص الزر التاني (اختياري)",
+          "format": "text",
+          "value": "الأكثر طلبًا"
+        },
+        {
+          "type": "string",
+          "id": "secondary_url",
+          "label": "رابط الزر التاني",
+          "format": "text",
+          "value": "/products"
         },
         {
           "type": "boolean",

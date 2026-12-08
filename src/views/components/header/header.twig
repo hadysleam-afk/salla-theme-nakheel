@@ -4,10 +4,10 @@
   (salla-search, salla-cart-summary, salla-user-menu, salla-menu) so the theme
   never re-implements cart or auth logic in JavaScript.
 #}
-<header class="nk-header" data-testid="store-header">
+<header class="nk-header" data-nk-header data-testid="store-header">
   <div class="nk-container nk-header__inner">
 
-    <button class="nk-icon-btn nk-header__burger" type="button" data-nk-menu-toggle aria-label="{{ trans('common.menu') ?? 'القائمة' }}">
+    <button class="nk-header__burger" type="button" data-nk-menu-toggle aria-label="{{ trans('common.menu') ?? 'القائمة' }}" aria-expanded="false">
       <span class="nk-burger"></span>
     </button>
 
@@ -15,6 +15,11 @@
       {% if store.logo %}
         <img src="{{ store.logo }}" alt="{{ store.name }}" width="140" height="40" loading="eager">
       {% else %}
+        <span class="nk-header__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21V9"/><path d="M12 9c0-3 2-5 5-5 0 3-2 5-5 5Z"/><path d="M12 12c0-2.6-1.8-4.5-4.5-4.5 0 2.7 1.8 4.5 4.5 4.5Z"/><path d="M8 21h8"/>
+          </svg>
+        </span>
         <span class="nk-header__logo-text">{{ store.name }}</span>
       {% endif %}
     </a>
@@ -26,22 +31,53 @@
     </div>
 
     <nav class="nk-header__actions" aria-label="{{ trans('common.account') ?? 'الحساب' }}">
-      <salla-user-menu avatar-only show-trigger></salla-user-menu>
-      <salla-cart-summary class="nk-header__cart">
-        <span slot="icon" class="nk-icon-btn" aria-hidden="true">
+      <div class="nk-header__action nk-header__action--account">
+        <salla-user-menu avatar-only show-trigger></salla-user-menu>
+      </div>
+      <a class="nk-header__action" href="{{ link('customer.wishlist') }}">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-9.4A4.1 4.1 0 0 1 12 8.2a4.1 4.1 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20Z" stroke-linejoin="round"/></svg>
+        <span class="nk-header__action-label">{{ trans('common.wishlist') ?? 'المفضلة' }}</span>
+      </a>
+      <salla-cart-summary class="nk-header__action" aria-label="{{ trans('common.cart') ?? 'السلة' }}">
+        <span slot="icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7">
             <path d="M6 6h15l-1.6 9H7.4L6 6Z" stroke-linejoin="round"/>
             <path d="M6 6 5.2 3H2.5" stroke-linecap="round"/>
             <circle cx="9" cy="19" r="1.6"/><circle cx="17.5" cy="19" r="1.6"/>
           </svg>
         </span>
+        <span class="nk-header__action-label">{{ trans('common.cart') ?? 'السلة' }}</span>
       </salla-cart-summary>
     </nav>
   </div>
 
-  <div class="nk-navbar" data-nk-menu>
+  <div class="nk-navbar">
     <div class="nk-container">
-      <salla-menu source="header" data-testid="store-header-menu"></salla-menu>
+      <salla-menu source="header" class="nk-navbar__list" data-testid="store-header-menu"></salla-menu>
     </div>
   </div>
 </header>
+
+<div class="nk-drawer" data-nk-drawer aria-hidden="true">
+  <div class="nk-drawer__panel">
+    <div class="nk-drawer__head">
+      <span class="nk-drawer__title">{{ store.name }}</span>
+      <button class="nk-icon-btn" type="button" data-nk-menu-close aria-label="{{ trans('common.close') ?? 'إغلاق' }}">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <div data-nk-menu>
+      <salla-menu source="header" class="nk-drawer__list"></salla-menu>
+    </div>
+
+    <div class="nk-drawer__foot">
+      <a href="{{ link('customer.profile') }}">{{ trans('common.my_account') ?? 'حسابي · طلباتي' }}</a>
+      <a href="{{ link('customer.wishlist') }}">{{ trans('common.wishlist') ?? 'المفضلة' }}</a>
+      {% if store.contacts.whatsapp %}
+        <a href="https://wa.me/{{ store.contacts.whatsapp }}" rel="noopener">دعم على واتساب</a>
+      {% endif %}
+    </div>
+  </div>
+  <div class="nk-drawer__scrim" data-nk-menu-close></div>
+</div>

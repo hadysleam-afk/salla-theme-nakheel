@@ -1,0 +1,406 @@
+/* ==========================================================================
+   03 — chrome: announcement bar, header, navigation, mobile drawer, footer
+   The header is the one thing on every page, so it carries the most states:
+   resting, condensed (after scroll), mobile drawer open, and the cart count.
+   ========================================================================== */
+
+/* --------------------------------------------------------------- topbar */
+
+.nk-topbar {
+  background: var(--nk-brand);
+  color: var(--nk-on-brand);
+  font-size: var(--nk-fs-xs);
+}
+.nk-topbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+}
+.nk-topbar__group { display: flex; align-items: center; gap: 18px; }
+.nk-topbar__text { display: inline-flex; align-items: center; gap: 7px; opacity: .95; }
+.nk-topbar__text svg { opacity: .8; }
+.nk-topbar__link { opacity: .85; }
+.nk-topbar__link:hover { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
+
+/* --------------------------------------------------------------- header */
+
+.nk-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--nk-surface) 94%, transparent);
+  backdrop-filter: blur(12px) saturate(1.1);
+  border-block-end: 1px solid var(--nk-line);
+  transition: box-shadow var(--nk-mid) var(--nk-ease), translate var(--nk-mid) var(--nk-ease);
+}
+.nk-header.is-scrolled { box-shadow: var(--nk-shadow-sm); }
+.nk-header.is-hidden { translate: 0 -100%; }
+
+.nk-header__inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(12px, 2vw, 32px);
+  min-height: var(--nk-header-h);
+}
+
+.nk-header__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  color: var(--nk-ink);
+  white-space: nowrap;
+}
+.nk-header__mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--nk-brand);
+  color: var(--nk-on-brand);
+}
+.nk-header__logo img { max-height: 40px; width: auto; }
+
+/* Salla's search component fills the middle column; the theme only sets the
+   column's width, so the platform keeps its own input and behaviour */
+.nk-header__search { width: 100%; max-width: 520px; margin-inline: auto; min-width: 0; }
+.nk-header__search salla-search { display: block; }
+
+/* search: an input the theme owns, with the icon inside the field */
+.nk-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 520px;
+  margin-inline: auto;
+}
+.nk-search__input {
+  width: 100%;
+  height: 46px;
+  padding-inline: 44px 108px;
+  border: 1px solid var(--nk-line-strong);
+  border-radius: var(--nk-r-pill);
+  background: var(--nk-surface-2);
+  font: inherit;
+  font-size: var(--nk-fs-sm);
+  color: var(--nk-ink);
+  transition: border-color var(--nk-fast) var(--nk-ease), box-shadow var(--nk-fast) var(--nk-ease);
+}
+.nk-search__input::placeholder { color: var(--nk-ink-faint); }
+.nk-search__input:focus {
+  outline: none;
+  border-color: var(--nk-brand);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--nk-brand) 14%, transparent);
+}
+.nk-search__icon {
+  position: absolute;
+  inset-inline-start: 16px;
+  display: grid;
+  place-items: center;
+  color: var(--nk-ink-faint);
+  pointer-events: none;
+}
+.nk-search__submit {
+  position: absolute;
+  inset-inline-end: 5px;
+  height: 36px;
+  padding-inline: 18px;
+  border: 0;
+  border-radius: var(--nk-r-pill);
+  background: var(--nk-brand);
+  color: var(--nk-on-brand);
+  font-size: var(--nk-fs-xs);
+  font-weight: 600;
+}
+.nk-search__submit:hover { background: var(--nk-brand-dark); }
+
+.nk-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nk-header__action {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 52px;
+  height: 52px;
+  padding-inline: 6px;
+  border: 0;
+  border-radius: var(--nk-r-sm);
+  background: transparent;
+  color: var(--nk-ink);
+  font-size: 10px;
+  transition: background-color var(--nk-fast) var(--nk-ease), color var(--nk-fast) var(--nk-ease);
+}
+.nk-header__action:hover { background: var(--nk-brand-soft); color: var(--nk-brand); }
+.nk-header__action-label { line-height: 1; }
+
+.nk-cart-count {
+  position: absolute;
+  inset-block-start: 6px;
+  inset-inline-end: 8px;
+  min-width: 19px;
+  height: 19px;
+  padding-inline: 5px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--nk-r-pill);
+  background: var(--nk-gold);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.nk-header__burger {
+  display: none;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--nk-line);
+  border-radius: var(--nk-r-sm);
+  background: var(--nk-surface-2);
+}
+
+.nk-burger { position: relative; display: block; width: 18px; height: 2px; border-radius: 2px; background: currentColor; }
+.nk-burger::before, .nk-burger::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: translate var(--nk-fast) var(--nk-ease);
+}
+.nk-burger::before { top: -6px; }
+.nk-burger::after { top: 6px; }
+
+/* --------------------------------------------------------------- navigation */
+
+.nk-navbar {
+  border-block-start: 1px solid var(--nk-line);
+  background: var(--nk-surface);
+}
+.nk-navbar__list {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nk-navbar__list::-webkit-scrollbar { display: none; }
+.nk-navbar__list a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 13px 14px;
+  font-size: var(--nk-fs-sm);
+  font-weight: 500;
+  color: var(--nk-ink-soft);
+  white-space: nowrap;
+  transition: color var(--nk-fast) var(--nk-ease);
+}
+.nk-navbar__list a::after {
+  content: "";
+  position: absolute;
+  inset-block-end: 6px;
+  inset-inline: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--nk-brand);
+  scale: 0 1;
+  transform-origin: right;
+  transition: scale var(--nk-fast) var(--nk-ease);
+}
+.nk-navbar__list a:hover { color: var(--nk-brand); }
+.nk-navbar__list a:hover::after,
+.nk-navbar__list a[aria-current="page"]::after { scale: 1 1; }
+.nk-navbar__list a[aria-current="page"] { color: var(--nk-ink); font-weight: 600; }
+.nk-navbar__list .is-sale { color: var(--nk-danger); font-weight: 600; }
+
+/* mobile drawer: same list, stacked, opened by the burger */
+.nk-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  grid-template-columns: minmax(0, 320px) 1fr;
+  pointer-events: none;
+  visibility: hidden;
+}
+.nk-drawer__panel {
+  background: var(--nk-surface-2);
+  padding: 18px;
+  overflow-y: auto;
+  translate: 100% 0;
+  transition: translate 280ms var(--nk-ease);
+  display: grid;
+  align-content: start;
+  gap: 6px;
+}
+.nk-drawer__scrim {
+  background: rgba(22, 33, 29, .45);
+  opacity: 0;
+  transition: opacity 280ms var(--nk-ease);
+}
+.nk-drawer.is-open { pointer-events: auto; visibility: visible; }
+.nk-drawer.is-open .nk-drawer__panel { translate: 0 0; }
+.nk-drawer.is-open .nk-drawer__scrim { opacity: 1; }
+.nk-drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block-end: 14px;
+  border-block-end: 1px solid var(--nk-line);
+  margin-block-end: 10px;
+}
+.nk-drawer__title { font-weight: 700; }
+.nk-drawer__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 10px;
+  border-radius: var(--nk-r-sm);
+  font-size: var(--nk-fs-base);
+  color: var(--nk-ink);
+}
+.nk-drawer__link:hover { background: var(--nk-brand-soft); color: var(--nk-brand); }
+
+/* the drawer holds Salla's own menu, so its links are styled by element */
+.nk-drawer__list { display: grid; gap: 2px; }
+.nk-drawer__list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 10px;
+  border-radius: var(--nk-r-sm);
+  font-size: var(--nk-fs-base);
+  color: var(--nk-ink);
+}
+.nk-drawer__list a:hover { background: var(--nk-brand-soft); color: var(--nk-brand); }
+.nk-drawer__list ul { display: grid; gap: 2px; }
+.nk-drawer__foot {
+  margin-block-start: 14px;
+  padding-block-start: 14px;
+  border-block-start: 1px solid var(--nk-line);
+  display: grid;
+  gap: 8px;
+  font-size: var(--nk-fs-sm);
+  color: var(--nk-ink-soft);
+}
+
+/* --------------------------------------------------------------- footer */
+
+.nk-footer {
+  margin-block-start: var(--nk-s8);
+  border-block-start: 1px solid var(--nk-line);
+  background: #10201a;
+  color: #dfe6e2;
+}
+.nk-footer--light { background: var(--nk-surface-2); color: var(--nk-ink); border-block-start-color: var(--nk-line); }
+
+.nk-footer__grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+  gap: var(--nk-s6);
+  padding-block: var(--nk-s8) var(--nk-s6);
+}
+.nk-footer__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #fff;
+  margin-block-end: 12px;
+}
+.nk-footer--light .nk-footer__name { color: var(--nk-ink); }
+.nk-footer__desc { font-size: var(--nk-fs-sm); opacity: .78; max-width: 36ch; }
+.nk-footer__title { font-size: var(--nk-fs-sm); font-weight: 700; color: #fff; margin-block-end: 14px; }
+.nk-footer--light .nk-footer__title { color: var(--nk-ink); }
+.nk-footer__list { display: grid; gap: 9px; font-size: var(--nk-fs-sm); }
+.nk-footer__list a, .nk-footer__list li { opacity: .8; }
+.nk-footer__list a:hover { opacity: 1; color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.nk-footer--light .nk-footer__list a:hover { color: var(--nk-brand); }
+
+.nk-footer__social { display: flex; gap: 8px; margin-block-start: 16px; }
+.nk-footer__social a {
+  display: grid;
+  place-items: center;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .16);
+  color: #dfe6e2;
+  transition: background-color var(--nk-fast) var(--nk-ease), color var(--nk-fast) var(--nk-ease), border-color var(--nk-fast) var(--nk-ease);
+}
+.nk-footer__social a:hover { background: #fff; color: #10201a; border-color: #fff; }
+
+.nk-paylist { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 12px; }
+.nk-pay {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid rgba(255, 255, 255, .1);
+  font-size: var(--nk-fs-xs);
+  color: #eef3f0;
+}
+.nk-footer--light .nk-pay { background: var(--nk-sand); border-color: var(--nk-line); color: var(--nk-ink-soft); }
+.nk-footer__tax { font-size: var(--nk-fs-xs); opacity: .65; margin-block-start: 12px; }
+
+.nk-footer__bar { border-block-start: 1px solid rgba(255, 255, 255, .08); }
+.nk-footer--light .nk-footer__bar { border-block-start-color: var(--nk-line); }
+.nk-footer__bar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-block: 16px;
+  font-size: var(--nk-fs-xs);
+  opacity: .75;
+}
+.nk-footer__credit { display: inline-flex; align-items: center; gap: 6px; }
+.nk-footer__credit strong { font-weight: 600; opacity: .95; }
+
+/* --------------------------------------------------------------- responsive */
+
+@media (max-width: 1024px) {
+  .nk-footer__grid { grid-template-columns: 1fr 1fr; gap: var(--nk-s5); padding-block: var(--nk-s6); }
+  .nk-header__logo { font-size: 1.05rem; }
+}
+
+@media (max-width: 768px) {
+  .nk-header__inner { grid-template-columns: auto 1fr auto; gap: 8px; min-height: 62px; }
+  .nk-header__burger { display: grid; }
+  .nk-header__logo { font-size: .95rem; gap: 8px; }
+  .nk-header__mark { width: 34px; height: 34px; border-radius: 10px; }
+  .nk-search { display: none; }
+  .nk-navbar { display: none; }
+  .nk-header__action { min-width: 40px; height: 42px; }
+  .nk-header__action-label { display: none; }
+  .nk-header__action--account { display: none; }
+  .nk-drawer { grid-template-columns: minmax(0, 86vw) 1fr; }
+  .nk-footer { margin-block-start: var(--nk-s6); }
+  .nk-footer__grid { grid-template-columns: 1fr; gap: var(--nk-s5); }
+  .nk-footer__bar-inner { flex-direction: column; align-items: flex-start; gap: 6px; }
+}
+
+@media (max-width: 480px) {
+  .nk-topbar__group--secondary { display: none; }
+}

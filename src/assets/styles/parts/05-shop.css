@@ -1,0 +1,277 @@
+/* ==========================================================================
+   05 — shop: listing page with filters, and the product page
+   The listing keeps the same card as the home page (one component, one look).
+   The product page is the page that decides a sale, so it gets the most care:
+   a gallery that does not jump, a buy box that stays in view, and a sticky
+   buy bar on phones where the button would otherwise scroll away.
+   ========================================================================== */
+
+/* --------------------------------------------------------------- listing */
+
+.nk-shop {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: var(--nk-s6);
+  align-items: start;
+  padding-block: var(--nk-s5) var(--nk-s7);
+}
+
+.nk-shop__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--nk-s4);
+  flex-wrap: wrap;
+  margin-block-end: var(--nk-s5);
+  padding-block-end: var(--nk-s4);
+  border-block-end: 1px solid var(--nk-line);
+}
+.nk-shop__title { font-size: var(--nk-fs-2xl); }
+.nk-shop__count { font-size: var(--nk-fs-sm); color: var(--nk-ink-soft); margin-block-start: 6px; }
+
+.nk-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.nk-toolbar__label { font-size: var(--nk-fs-sm); color: var(--nk-ink-soft); }
+.nk-toolbar .nk-select { min-height: 42px; padding-block: 8px; border-radius: var(--nk-r-pill); }
+
+/* filter rail */
+.nk-filters { display: grid; gap: var(--nk-s3); }
+.nk-filter {
+  border: 1px solid var(--nk-line);
+  border-radius: var(--nk-r);
+  background: var(--nk-surface-2);
+  overflow: hidden;
+}
+.nk-filter__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 0;
+  background: transparent;
+  font-size: var(--nk-fs-sm);
+  font-weight: 600;
+  text-align: start;
+}
+.nk-filter__head svg { transition: rotate var(--nk-fast) var(--nk-ease); color: var(--nk-ink-faint); }
+.nk-filter[open] .nk-filter__head svg { rotate: 180deg; }
+.nk-filter__body { display: grid; gap: 10px; padding: 0 16px 16px; }
+.nk-check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: var(--nk-fs-sm);
+  color: var(--nk-ink-soft);
+  cursor: pointer;
+}
+.nk-check input {
+  appearance: none;
+  width: 18px; height: 18px;
+  margin: 0;
+  border: 1px solid var(--nk-line-strong);
+  border-radius: 5px;
+  background: var(--nk-surface-2);
+  display: grid;
+  place-items: center;
+  transition: background-color var(--nk-fast) var(--nk-ease), border-color var(--nk-fast) var(--nk-ease);
+}
+.nk-check input:checked { background: var(--nk-brand); border-color: var(--nk-brand); }
+.nk-check input:checked::after {
+  content: "";
+  width: 9px; height: 5px;
+  border: 2px solid #fff;
+  border-block-start: 0;
+  border-inline-end: 0;
+  rotate: -45deg;
+  translate: 0 -1px;
+}
+.nk-check:hover input { border-color: var(--nk-brand); }
+.nk-check span { line-height: 1.5; }
+
+.nk-filter__price { display: flex; align-items: center; gap: 8px; }
+.nk-filter__price .nk-input { min-height: 40px; padding: 8px 10px; font-size: var(--nk-fs-sm); }
+
+.nk-shop__active {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-end: var(--nk-s4);
+}
+.nk-shop__active .nk-chip { background: var(--nk-brand-soft); border-color: transparent; color: var(--nk-brand); font-size: var(--nk-fs-xs); }
+.nk-shop__active .nk-chip button { border: 0; background: none; padding: 0; display: grid; place-items: center; color: inherit; }
+
+.nk-shop__mobile-bar { display: none; }
+
+/* --------------------------------------------------------------- product page */
+
+.nk-product {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  gap: clamp(24px, 4vw, 56px);
+  padding-block: var(--nk-s4) var(--nk-s7);
+  align-items: start;
+}
+
+.nk-gallery { display: grid; gap: 12px; position: sticky; top: calc(var(--nk-header-h) + 16px); }
+.nk-gallery__main {
+  position: relative;
+  border-radius: var(--nk-r-lg);
+  overflow: hidden;
+  background: var(--nk-sand-deep);
+  aspect-ratio: 1 / 1;
+}
+.nk-gallery__main img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: opacity var(--nk-mid) var(--nk-ease);
+}
+.nk-gallery__main .nk-card__badges { inset-block-start: 14px; inset-inline-start: 14px; }
+.nk-gallery__zoom {
+  position: absolute;
+  inset-block-end: 14px;
+  inset-inline-end: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: var(--nk-r-pill);
+  background: rgba(255, 253, 250, .92);
+  font-size: var(--nk-fs-xs);
+  color: var(--nk-ink-soft);
+  backdrop-filter: blur(6px);
+}
+.nk-gallery__thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.nk-gallery__thumb {
+  border: 1px solid var(--nk-line);
+  border-radius: var(--nk-r-sm);
+  overflow: hidden;
+  background: var(--nk-sand-deep);
+  padding: 0;
+  aspect-ratio: 1 / 1;
+  transition: border-color var(--nk-fast) var(--nk-ease), translate var(--nk-fast) var(--nk-ease);
+}
+.nk-gallery__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.nk-gallery__thumb:hover { border-color: var(--nk-line-strong); translate: 0 -1px; }
+.nk-gallery__thumb[aria-current="true"] { border-color: var(--nk-brand); box-shadow: 0 0 0 1px var(--nk-brand); }
+
+/* buy box */
+.nk-buy { display: grid; gap: var(--nk-s4); }
+.nk-buy__top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.nk-buy__title { font-size: var(--nk-fs-2xl); line-height: 1.3; }
+.nk-buy__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: var(--nk-fs-sm); color: var(--nk-ink-soft); }
+.nk-buy__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px;
+  padding-block: var(--nk-s3);
+  border-block: 1px solid var(--nk-line);
+}
+.nk-buy__price .nk-price__now { font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem); color: var(--nk-brand); }
+.nk-buy__price .nk-price__was { font-size: var(--nk-fs-base); }
+.nk-buy__desc { color: var(--nk-ink-soft); font-size: var(--nk-fs-base); }
+
+.nk-variants { display: grid; gap: 14px; }
+.nk-variant__label { font-size: var(--nk-fs-sm); font-weight: 600; margin-block-end: 8px; display: block; }
+.nk-swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+.nk-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 1px solid var(--nk-line-strong);
+  border-radius: var(--nk-r-pill);
+  background: var(--nk-surface-2);
+  font-size: var(--nk-fs-sm);
+  transition: border-color var(--nk-fast) var(--nk-ease), background-color var(--nk-fast) var(--nk-ease), color var(--nk-fast) var(--nk-ease);
+}
+.nk-swatch:hover { border-color: var(--nk-brand); }
+.nk-swatch[aria-pressed="true"] { border-color: var(--nk-brand); background: var(--nk-brand-soft); color: var(--nk-brand); font-weight: 600; }
+.nk-swatch__dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, .12); }
+
+.nk-buy__actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.nk-buy__actions .nk-btn--primary { flex: 1 1 200px; }
+.nk-buy__stock { display: inline-flex; align-items: center; gap: 7px; font-size: var(--nk-fs-sm); color: var(--nk-success); }
+.nk-buy__stock .nk-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 16%, transparent); }
+
+.nk-perks { display: grid; gap: 10px; padding: 16px; border-radius: var(--nk-r); background: var(--nk-sand); border: 1px solid var(--nk-line); }
+.nk-perk { display: flex; align-items: flex-start; gap: 10px; font-size: var(--nk-fs-sm); color: var(--nk-ink-soft); }
+.nk-perk svg { flex: 0 0 auto; margin-block-start: 4px; color: var(--nk-brand); }
+.nk-perk strong { color: var(--nk-ink); font-weight: 600; }
+
+/* accordion under the buy box */
+.nk-acc { border-block-start: 1px solid var(--nk-line); }
+.nk-acc__item { border-block-end: 1px solid var(--nk-line); }
+.nk-acc__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 15px 2px;
+  border: 0;
+  background: none;
+  font-size: var(--nk-fs-base);
+  font-weight: 600;
+  text-align: start;
+}
+.nk-acc__head svg { color: var(--nk-ink-faint); transition: rotate var(--nk-fast) var(--nk-ease); }
+.nk-acc__item[open] .nk-acc__head svg { rotate: 180deg; }
+.nk-acc__body { padding-block: 0 16px; color: var(--nk-ink-soft); font-size: var(--nk-fs-sm); }
+.nk-acc__body ul { display: grid; gap: 8px; }
+.nk-acc__body li { display: flex; justify-content: space-between; gap: 16px; padding-block: 4px; border-block-end: 1px dashed var(--nk-line); }
+.nk-acc__body li span:last-child { color: var(--nk-ink); font-weight: 500; }
+
+/* sticky buy bar: phones only, appears once the buy button scrolls away */
+.nk-buybar {
+  position: fixed;
+  inset-block-end: 0;
+  inset-inline: 0;
+  z-index: 50;
+  display: none;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  background: var(--nk-surface-2);
+  border-block-start: 1px solid var(--nk-line);
+  box-shadow: 0 -8px 24px -18px rgba(22, 33, 29, .6);
+  translate: 0 110%;
+  transition: translate 240ms var(--nk-ease);
+}
+.nk-buybar.is-visible { translate: 0 0; }
+.nk-buybar__info { display: grid; gap: 2px; min-width: 0; }
+.nk-buybar__name { font-size: var(--nk-fs-xs); color: var(--nk-ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nk-buybar__price { font-weight: 700; font-variant-numeric: tabular-nums; }
+.nk-buybar .nk-btn { flex: 1 1 auto; }
+
+/* related products */
+.nk-related { padding-block: var(--nk-s6) 0; }
+
+@media (max-width: 1024px) {
+  .nk-shop { grid-template-columns: 1fr; }
+  .nk-filters { display: none; }
+  .nk-shop__mobile-bar { display: flex; gap: 10px; margin-block-end: var(--nk-s4); }
+  .nk-product { grid-template-columns: 1fr; gap: var(--nk-s5); }
+  .nk-gallery { position: static; }
+}
+
+@media (max-width: 768px) {
+  .nk-shop { padding-block: var(--nk-s4) var(--nk-s6); }
+  .nk-gallery__main { aspect-ratio: 4 / 3; }
+  .nk-gallery__thumbs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .nk-buy__title { font-size: var(--nk-fs-xl); }
+  .nk-buybar { display: flex; }
+  body.nk-has-buybar { padding-block-end: 76px; }
+  .nk-shop__head { align-items: flex-start; }
+}

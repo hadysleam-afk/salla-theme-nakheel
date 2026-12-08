@@ -42,6 +42,9 @@
   <div class="nk-footer__bar">
     <div class="nk-container nk-footer__bar-inner">
       <span>{{ store.name }} © {{ 'now'|date('Y') }}</span>
+      {% if theme.settings.get('footer_credit') %}
+        <span class="nk-footer__credit">{{ theme.settings.get('footer_credit') }}</span>
+      {% endif %}
       {% if theme.settings.get('footer_note') %}
         <span class="nk-footer__note">{{ theme.settings.get('footer_note') }}</span>
       {% endif %}

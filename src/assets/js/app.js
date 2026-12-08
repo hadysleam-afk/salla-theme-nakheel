@@ -3,33 +3,47 @@
  *
  * Everything that talks to the store API (cart, search, auth, product cards,
  * filters) is a Salla web component and stays the platform's job. This file
- * only handles what a theme is actually responsible for: the mobile menu
- * toggle and the condensed header state on scroll.
+ * only handles what a theme is actually responsible for: the mobile drawer
+ * and the condensed header state on scroll.
  */
 (function () {
   "use strict";
 
-  function initMenu() {
+  function initDrawer() {
+    const drawer = document.querySelector("[data-nk-drawer]");
     const toggle = document.querySelector("[data-nk-menu-toggle]");
-    const menu = document.querySelector("[data-nk-menu]");
-    if (!toggle || !menu) return;
+    if (!drawer || !toggle) return;
+
+    function setOpen(open) {
+      drawer.classList.toggle("is-open", open);
+      drawer.setAttribute("aria-hidden", String(!open));
+      toggle.setAttribute("aria-expanded", String(open));
+      document.body.style.overflow = open ? "hidden" : "";
+    }
 
     toggle.addEventListener("click", function () {
-      const open = menu.classList.toggle("is-open");
-      toggle.setAttribute("aria-expanded", String(open));
+      setOpen(!drawer.classList.contains("is-open"));
     });
 
-    // Close the drawer after tapping a link so the next page isn't covered.
-    menu.addEventListener("click", function (event) {
-      if (event.target.closest("a") && window.matchMedia("(max-width: 768px)").matches) {
-        menu.classList.remove("is-open");
-        toggle.setAttribute("aria-expanded", "false");
-      }
+    // scrim and the close button both carry data-nk-menu-close
+    drawer.querySelectorAll("[data-nk-menu-close]").forEach(function (el) {
+      el.addEventListener("click", function () {
+        setOpen(false);
+      });
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") setOpen(false);
+    });
+
+    // a tap on a menu link navigates, so close first to avoid a covered page
+    drawer.addEventListener("click", function (event) {
+      if (event.target.closest("a")) setOpen(false);
     });
   }
 
   function initStickyHeader() {
-    const header = document.querySelector(".nk-header");
+    const header = document.querySelector("[data-nk-header]");
     if (!header) return;
     let last = window.scrollY;
 
@@ -38,7 +52,7 @@
       header.classList.toggle("is-scrolled", y > 8);
       // hide on scroll down, reveal on scroll up — only on small screens
       if (window.matchMedia("(max-width: 768px)").matches) {
-        header.classList.toggle("is-hidden", y > last && y > 120);
+        header.classList.toggle("is-hidden", y > last && y > 160);
       } else {
         header.classList.remove("is-hidden");
       }
@@ -61,7 +75,7 @@
   }
 
   function boot() {
-    initMenu();
+    initDrawer();
     initStickyHeader();
   }
 

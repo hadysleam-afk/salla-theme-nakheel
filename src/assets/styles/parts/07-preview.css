@@ -1,0 +1,70 @@
+/* ==========================================================================
+   07 — preview only
+   Nothing in this file ships in the theme. It dresses the static design
+   preview: a slim bar to move between the previewed pages, and the note that
+   tells a viewer what is a design and what is Salla's own component.
+   ========================================================================== */
+
+.nk-preview-bar {
+  position: relative;
+  z-index: 70;
+  background: #10201a;
+  color: #cfe0d7;
+  font-size: var(--nk-fs-xs);
+}
+.nk-preview-bar__inner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-block: 8px;
+}
+.nk-preview-bar__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+}
+.nk-preview-bar__label .nk-dot-live {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: #6ee7a8;
+  box-shadow: 0 0 0 3px rgba(110, 231, 168, .18);
+}
+.nk-preview-bar__nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.nk-preview-bar__nav a {
+  padding: 4px 10px;
+  border-radius: var(--nk-r-pill);
+  color: #cfe0d7;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.nk-preview-bar__nav a:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+.nk-preview-bar__nav a[aria-current="page"] { background: #fff; color: #10201a; font-weight: 600; }
+.nk-preview-bar__theme { margin-inline-start: auto; opacity: .7; white-space: nowrap; }
+
+.nk-preview-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-block: var(--nk-s5) 0;
+  padding: 14px 18px;
+  border: 1px dashed var(--nk-line-strong);
+  border-radius: var(--nk-r);
+  background: var(--nk-surface-2);
+  font-size: var(--nk-fs-xs);
+  color: var(--nk-ink-soft);
+  line-height: 1.8;
+}
+.nk-preview-note svg { flex: 0 0 auto; margin-block-start: 4px; color: var(--nk-gold); }
+
+@media (max-width: 768px) {
+  .nk-preview-bar__theme { display: none; }
+  .nk-preview-bar__inner { gap: 6px; flex-wrap: nowrap; }
+  .nk-preview-bar__label { font-size: 10px; }
+  .nk-preview-bar__nav { flex: 1 1 auto; min-width: 0; overflow-x: auto; flex-wrap: nowrap; padding-block-end: 2px; scrollbar-width: none; }
+  .nk-preview-bar__nav::-webkit-scrollbar { display: none; }
+  .nk-preview-bar__nav a { padding: 3px 9px; font-size: 11px; }
+}
