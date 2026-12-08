@@ -143,6 +143,12 @@
     const countEl = $("[data-cart-count]");
     if (countEl) countEl.textContent = count.toLocaleString("ar-EG");
 
+    // the two counters on the cart page must always agree: both are the sum of quantities
+    const itemsEl = $("[data-cart-items]");
+    if (itemsEl) itemsEl.textContent = `${count.toLocaleString("ar-EG")} قطع في سلتك`;
+    const titleCountEl = $("[data-cart-title-count]");
+    if (titleCountEl) titleCountEl.textContent = `(${count.toLocaleString("ar-EG")} قطع)`;
+
     const rowsWrap = $("[data-cart-rows]");
     const empty = $("[data-cart-empty]");
     const aside = $("[data-cart-aside]");

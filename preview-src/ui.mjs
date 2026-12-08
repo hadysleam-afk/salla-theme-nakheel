@@ -210,7 +210,7 @@ const header = (active) => `
       <div class="nk-drawer__foot">
         <a href="cart.html">حسابي · طلباتي</a>
         <a href="cart.html">المفضلة</a>
-        <a href="${store.whatsapp}">دعم على واتساب</a>
+        ${store.whatsapp ? `<a href="${store.whatsapp}">دعم على واتساب</a>` : ""}
       </div>
     </div>
     <div class="nk-drawer__scrim" data-nk-menu-close></div>
@@ -230,7 +230,7 @@ const footer = () => `
         </p>
         <p class="nk-footer__desc">${esc(store.tagline)}</p>
         <div class="nk-footer__social">
-          <a href="${store.whatsapp}" aria-label="واتساب">${icon("whatsapp", 18)}</a>
+          ${store.whatsapp ? `<a href="${store.whatsapp}" aria-label="واتساب">${icon("whatsapp", 18)}</a>` : ""}
           <a href="#" aria-label="إنستجرام">${icon("instagram", 18)}</a>
           <a href="#" aria-label="فيسبوك">${icon("facebook", 18)}</a>
         </div>
@@ -250,9 +250,9 @@ const footer = () => `
       <div>
         <h2 class="nk-footer__title">تواصل معنا</h2>
         <ul class="nk-footer__list">
-          <li><a href="tel:${store.phone}">${icon("phone", 14)} ${store.phone}</a></li>
+          ${store.phone ? `<li><a href="tel:${store.phone}">${icon("phone", 14)} ${store.phone}</a></li>` : `<li><span>${icon("phone", 14)} —</span></li>`}
           <li><a href="mailto:${store.email}">${icon("mail", 14)} ${store.email}</a></li>
-          <li><a href="${store.whatsapp}">${icon("whatsapp", 14)} واتساب</a></li>
+          ${store.whatsapp ? `<li><a href="${store.whatsapp}">${icon("whatsapp", 14)} واتساب</a></li>` : ""}
           <li>${icon("pin", 14)} القاهرة · شحن لكل المحافظات</li>
         </ul>
       </div>
@@ -265,7 +265,7 @@ const footer = () => `
           <span class="nk-pay">ماستركارد</span>
           <span class="nk-pay">الدفع عند الاستلام</span>
         </div>
-        <p class="nk-footer__tax">الرقم الضريبي: ${store.taxNumber}</p>
+        <p class="nk-footer__tax">الرقم الضريبي: ${store.taxNumber || "—"}</p>
         <p class="nk-footer__tax">جميع الأسعار تشمل ضريبة القيمة المضافة</p>
       </div>
     </div>

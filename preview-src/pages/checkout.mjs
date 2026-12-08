@@ -39,7 +39,7 @@ export const html = layout({
         <h2 class="nk-panel__title">بيانات التوصيل</h2>
         <div class="nk-form-grid">
           <label class="nk-field"><span class="nk-label">الاسم بالكامل</span><input class="nk-input" name="name" autocomplete="name" value="هادي سليم"></label>
-          <label class="nk-field"><span class="nk-label">رقم الموبايل</span><input class="nk-input" name="phone" inputmode="tel" autocomplete="tel" value="0100 000 0000"></label>
+          <label class="nk-field"><span class="nk-label">رقم الموبايل</span><input class="nk-input" name="phone" inputmode="tel" autocomplete="tel" placeholder="01X XXXX XXXX"></label>
           <label class="nk-field nk-field--full"><span class="nk-label">البريد الإلكتروني</span><input class="nk-input" name="email" type="email" autocomplete="email" placeholder="لإرسال الفاتورة"></label>
           <label class="nk-field"><span class="nk-label">المحافظة</span>
             <select class="nk-select" name="city">

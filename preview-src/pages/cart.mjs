@@ -34,7 +34,7 @@ export const html = layout({
   body: `
   <div class="nk-container">
     ${breadcrumb([{ label: "الرئيسية", href: "index.html" }, { label: "سلة التسوق" }])}
-    <h1 class="nk-page-title">سلة التسوق <span class="nk-faint">(${num(items)} قطع)</span></h1>
+    <h1 class="nk-page-title">سلة التسوق <span class="nk-faint" data-cart-title-count>(${num(items)} قطع)</span></h1>
 
     <div class="nk-cart">
       <div>
@@ -45,7 +45,7 @@ export const html = layout({
           </div>
 
           <div class="nk-cart__panel-head">
-            <span>${num(cartSeed.length)} منتجات في سلتك</span>
+            <span data-cart-items>${num(items)} قطع في سلتك</span>
             <button class="nk-btn nk-btn--ghost nk-btn--sm" type="button" data-empty-demo>شوف حالة السلة الفاضية</button>
           </div>
 

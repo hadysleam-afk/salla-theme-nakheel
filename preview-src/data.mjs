@@ -12,10 +12,12 @@ export const store = {
   // the theme's own name stays "دار نخيل"; the store on the preview is his
   themeName: "دار نخيل",
   tagline: "قطع منزلية من ورش صغيرة، مختارة واحدة واحدة.",
-  phone: "01000000000",
+  // no invented contact details in the preview: a blank phone renders as "—"
+  // and the WhatsApp links only show when there is a real number to point at.
+  phone: "",
   email: "hello@hadysleam.store",
-  whatsapp: "https://wa.me/201000000000",
-  taxNumber: "٣٠٠٠٠٠٠٠٠٠٠٠٠٠٣",
+  whatsapp: "",
+  taxNumber: "",
   credit: "تصميم وتطوير: هادي سليم",
   freeShippingFrom: 500,
   shippingFlat: 45,
