@@ -1,0 +1,69 @@
+{#
+  Home component: contact.
+
+  A branded contact block: what people can ask about, how fast the store
+  answers, one primary action that opens the store's inbox, and the store's
+  own social links. Every text and link is a component field, so the merchant
+  changes it from the dashboard without touching the theme.
+#}
+{% set contact_email = component.email ?: store.contacts.email %}
+
+<section class="nk-contact" component-id="{{ componentId }}" data-testid="store-home-contact">
+  <div class="nk-container">
+    <div class="nk-contact__card">
+      <div class="nk-contact__intro">
+        {% if component.eyebrow %}
+          <span class="nk-eyebrow nk-eyebrow--onDark">{{ component.eyebrow }}</span>
+        {% endif %}
+        {% if component.title %}
+          <h2 class="nk-contact__title">{{ component.title }}</h2>
+        {% endif %}
+        {% if component.text %}
+          <p class="nk-contact__text">{{ component.text }}</p>
+        {% endif %}
+        {% if component.reply_time %}
+          <p class="nk-contact__reply">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3.1 1.9" stroke-linecap="round"/>
+            </svg>
+            {{ component.reply_time }}
+          </p>
+        {% endif %}
+      </div>
+
+      <div class="nk-contact__side">
+        {% if contact_email %}
+          <a class="nk-btn nk-btn--light nk-btn--lg nk-contact__cta" href="mailto:{{ contact_email }}">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            {{ component.cta_text ?: 'تواصل معنا' }}
+          </a>
+          <a class="nk-contact__mail" href="mailto:{{ contact_email }}">{{ contact_email }}</a>
+        {% endif %}
+
+        {% if component.social_github or component.social_youtube %}
+          <div class="nk-contact__socials">
+            {% if component.social_github %}
+              <a href="{{ component.social_github }}" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <path d="M9.2 20v-2.4c-2.9.5-3.6-1.3-3.6-1.3-.4-1-.9-1.3-.9-1.3-.8-.5 0-.5 0-.5.9.1 1.4 1 1.4 1 .8 1.4 2.2 1 2.8.8 0-.6.3-1 .6-1.3-2.2-.3-4.5-1.1-4.5-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.4.1-2.8 0 0 .9-.3 2.9 1.1a9.6 9.6 0 0 1 5.2 0c2-1.4 2.9-1.1 2.9-1.1.5 1.4.2 2.5.1 2.8.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.5 5 .3.3.6.9.6 1.9V20" stroke-linejoin="round"/>
+                  <path d="M9.2 20c-2.6.7-3.2-1.2-3.2-1.2" stroke-linecap="round"/>
+                </svg>
+                <span>GitHub</span>
+              </a>
+            {% endif %}
+            {% if component.social_youtube %}
+              <a href="{{ component.social_youtube }}" aria-label="YouTube" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <rect x="2.6" y="6" width="18.8" height="12" rx="3.6" stroke-linejoin="round"/><path d="m10.6 9.6 4.6 2.4-4.6 2.4z" stroke-linejoin="round"/>
+                </svg>
+                <span>YouTube</span>
+              </a>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>

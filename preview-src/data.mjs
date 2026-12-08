@@ -15,8 +15,14 @@ export const store = {
   // no invented contact details in the preview: a blank phone renders as "—"
   // and the WhatsApp links only show when there is a real number to point at.
   phone: "",
-  email: "hello@hadysleam.store",
+  email: "hadysleam@gmail.com",
   whatsapp: "",
+  replyTime: "بنرد خلال يوم عمل واحد",
+  contactLead: "اسأل عن خامة، مقاس، أو حالة أوردر — كل رسالة بنقراها بنفسنا وبنرد عليها بالاسم.",
+  socials: [
+    { label: "GitHub", icon: "github", href: "https://github.com/hadysleam-afk" },
+    { label: "YouTube", icon: "youtube", href: "https://www.youtube.com/@HadyBuilds" },
+  ],
   taxNumber: "",
   credit: "تصميم وتطوير: هادي سليم",
   freeShippingFrom: 500,

@@ -348,6 +348,55 @@
 }
 .nk-footer__social a:hover { background: #fff; color: #10201a; border-color: #fff; }
 
+/* contact column: the block that carries the brand's voice, not just a list */
+.nk-footer__contact { display: grid; align-content: start; gap: 10px; }
+.nk-footer__eyebrow {
+  font-size: var(--nk-fs-xs);
+  font-weight: 700;
+  letter-spacing: .08em;
+  color: #9fc0b2;
+}
+.nk-footer--light .nk-footer__eyebrow { color: var(--nk-brand); }
+.nk-footer__lead { font-size: var(--nk-fs-sm); opacity: .82; max-width: 34ch; line-height: 1.7; }
+.nk-footer__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  margin-block-start: 4px;
+  padding-inline: 20px;
+  border-radius: var(--nk-r-pill);
+  background: #fff;
+  color: #10201a;
+  font-size: var(--nk-fs-sm);
+  font-weight: 600;
+  transition: background-color var(--nk-fast) var(--nk-ease), color var(--nk-fast) var(--nk-ease), box-shadow var(--nk-fast) var(--nk-ease);
+}
+.nk-footer__cta:hover,
+.nk-footer__cta:focus-visible { background: var(--nk-brand-soft); color: var(--nk-brand-dark); box-shadow: 0 0 0 3px rgba(255, 255, 255, .18); }
+.nk-footer--light .nk-footer__cta { background: var(--nk-brand); color: var(--nk-on-brand); }
+.nk-footer--light .nk-footer__cta:hover { background: var(--nk-brand-dark); color: #fff; }
+.nk-footer__mail {
+  font-size: var(--nk-fs-sm);
+  color: #e6eee9;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, .4);
+  text-underline-offset: 4px;
+  word-break: break-word;
+}
+.nk-footer__mail:hover { color: #fff; text-decoration-color: #fff; }
+.nk-footer--light .nk-footer__mail { color: var(--nk-ink); text-decoration-color: var(--nk-line-strong); }
+.nk-footer__reply,
+.nk-footer__place {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--nk-fs-xs);
+  opacity: .72;
+}
+
+
 .nk-paylist { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 12px; }
 .nk-pay {
   display: inline-flex;
@@ -403,4 +452,11 @@
 
 @media (max-width: 480px) {
   .nk-topbar__group--secondary { display: none; }
+}
+
+
+/* comfortable touch targets in the footer on phones */
+@media (max-width: 768px) {
+  .nk-footer__social a { width: 44px; height: 44px; }
+  .nk-footer__cta { width: 100%; }
 }

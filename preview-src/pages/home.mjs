@@ -1,5 +1,5 @@
 import { store, categories, products } from "../data.mjs";
-import { layout, icon, productCard, sectionHead, money, esc } from "../ui.mjs";
+import { layout, icon, productCard, sectionHead, money, esc, contactSection } from "../ui.mjs";
 
 const hero = `
   <section class="nk-hero">
@@ -134,5 +134,5 @@ export const html = layout({
   title: "متجر هادي سليم — قطع منزلية من ورش صغيرة",
   description: "معاينة تصميم ثيم دار نخيل لمتاجر سلة: صفحة رئيسية، متجر، صفحة منتج، سلة، ودفع بالعربي RTL.",
   active: "index.html",
-  body: hero + cats + showcase + editorial + signup,
+  body: hero + cats + showcase + editorial + contactSection() + signup,
 });

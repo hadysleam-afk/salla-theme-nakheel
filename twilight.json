@@ -87,6 +87,62 @@
     },
     {
       "type": "string",
+      "id": "contact_eyebrow",
+      "label": "عنوان بلوك التواصل",
+      "description": "السطر الصغير فوق بلوك التواصل في الفوتر.",
+      "format": "text",
+      "value": "تواصل معنا"
+    },
+    {
+      "type": "string",
+      "id": "contact_lead",
+      "label": "سطر بلوك التواصل",
+      "description": "سطر واحد يقول العميل يتواصل معاك في إيه.",
+      "format": "textarea",
+      "value": "اسأل عن خامة، مقاس، أو حالة أوردر — بنقرا كل رسالة وبنرد عليها."
+    },
+    {
+      "type": "string",
+      "id": "contact_cta",
+      "label": "نص زر التواصل",
+      "description": "الزر الأساسي اللي بيفتح الإيميل.",
+      "format": "text",
+      "value": "تواصل معنا"
+    },
+    {
+      "type": "string",
+      "id": "contact_email",
+      "label": "إيميل التواصل",
+      "description": "سيبه فاضي عشان يستخدم إيميل المتجر من إعدادات سلة.",
+      "format": "text",
+      "value": ""
+    },
+    {
+      "type": "string",
+      "id": "contact_reply_time",
+      "label": "وقت الرد المتوقع",
+      "description": "زي: بنرد خلال يوم عمل واحد.",
+      "format": "text",
+      "value": "بنرد خلال يوم عمل واحد"
+    },
+    {
+      "type": "string",
+      "id": "social_github",
+      "label": "لينك GitHub",
+      "description": "رابط كامل. سيبه فاضي لو مش عايزه يظهر.",
+      "format": "text",
+      "value": ""
+    },
+    {
+      "type": "string",
+      "id": "social_youtube",
+      "label": "لينك YouTube",
+      "description": "رابط كامل. سيبه فاضي لو مش عايزه يظهر.",
+      "format": "text",
+      "value": ""
+    },
+    {
+      "type": "string",
       "id": "footer_note",
       "label": "سطر أسفل الفوتر",
       "format": "text",
@@ -228,6 +284,75 @@
           "format": "switch",
           "value": true,
           "selected": true
+        }
+      ]
+    },
+    {
+      "key": "8c4f7b21-3d5e-4a91-b6c2-1f0d9e5a7b34",
+      "title": {
+        "ar": "بلوك تواصل",
+        "en": "Contact block"
+      },
+      "icon": "sicon-chat",
+      "path": "home.contact",
+      "is_default": true,
+      "fields": [
+        {
+          "type": "string",
+          "id": "eyebrow",
+          "label": "سطر فوق العنوان",
+          "format": "text",
+          "value": "تواصل معنا"
+        },
+        {
+          "type": "string",
+          "id": "title",
+          "label": "العنوان",
+          "format": "text",
+          "value": "عندك سؤال قبل ما تطلب؟"
+        },
+        {
+          "type": "string",
+          "id": "text",
+          "label": "السطر التوضيحي",
+          "format": "textarea",
+          "value": "اسأل عن خامة، مقاس، أو حالة أوردر — بنقرا كل رسالة وبنرد عليها."
+        },
+        {
+          "type": "string",
+          "id": "reply_time",
+          "label": "وقت الرد المتوقع",
+          "format": "text",
+          "value": "بنرد خلال يوم عمل واحد"
+        },
+        {
+          "type": "string",
+          "id": "cta_text",
+          "label": "نص زر التواصل",
+          "format": "text",
+          "value": "تواصل معنا"
+        },
+        {
+          "type": "string",
+          "id": "email",
+          "label": "إيميل التواصل",
+          "description": "سيبه فاضي عشان يستخدم إيميل المتجر من إعدادات سلة.",
+          "format": "text",
+          "value": ""
+        },
+        {
+          "type": "string",
+          "id": "social_github",
+          "label": "لينك GitHub",
+          "format": "text",
+          "value": ""
+        },
+        {
+          "type": "string",
+          "id": "social_youtube",
+          "label": "لينك YouTube",
+          "format": "text",
+          "value": ""
         }
       ]
     }

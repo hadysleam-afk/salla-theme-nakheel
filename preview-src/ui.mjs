@@ -50,6 +50,9 @@ const ICONS = {
   instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M16.8 7.4h.01" stroke-linecap="round"/>',
   whatsapp: '<path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.4-4.3A8.5 8.5 0 1 1 20.5 11.8Z" stroke-linejoin="round"/><path d="M9 9.4c0 3 2.2 5.2 5.2 5.2l.9-1.3-1.8-1-.8.8a4.6 4.6 0 0 1-2-2l.8-.8-1-1.8z" stroke-linejoin="round"/>',
   facebook: '<path d="M14.5 8.5h2V5.5h-2a4 4 0 0 0-4 4v2h-2v3h2v6h3v-6h2.2l.6-3h-2.8v-2a1 1 0 0 1 1-1Z" stroke-linejoin="round"/>',
+  github: '<path d="M9.2 20v-2.4c-2.9.5-3.6-1.3-3.6-1.3-.4-1-.9-1.3-.9-1.3-.8-.5 0-.5 0-.5.9.1 1.4 1 1.4 1 .8 1.4 2.2 1 2.8.8 0-.6.3-1 .6-1.3-2.2-.3-4.5-1.1-4.5-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.4.1-2.8 0 0 .9-.3 2.9 1.1a9.6 9.6 0 0 1 5.2 0c2-1.4 2.9-1.1 2.9-1.1.5 1.4.2 2.5.1 2.8.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.5 5 .3.3.6.9.6 1.9V20" stroke-linejoin="round"/><path d="M9.2 20c-2.6.7-3.2-1.2-3.2-1.2" stroke-linecap="round"/>',
+  youtube: '<rect x="2.6" y="6" width="18.8" height="12" rx="3.6" stroke-linejoin="round"/><path d="m10.6 9.6 4.6 2.4-4.6 2.4z" stroke-linejoin="round"/>',
+  clock: '<circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3.1 1.9" stroke-linecap="round"/>',
 };
 
 export const icon = (name, size = 18, extra = "") =>
@@ -230,9 +233,7 @@ const footer = () => `
         </p>
         <p class="nk-footer__desc">${esc(store.tagline)}</p>
         <div class="nk-footer__social">
-          ${store.whatsapp ? `<a href="${store.whatsapp}" aria-label="واتساب">${icon("whatsapp", 18)}</a>` : ""}
-          <a href="#" aria-label="إنستجرام">${icon("instagram", 18)}</a>
-          <a href="#" aria-label="فيسبوك">${icon("facebook", 18)}</a>
+          ${store.socials.map((s) => `<a href="${s.href}" aria-label="${esc(s.label)}" target="_blank" rel="noopener noreferrer">${icon(s.icon, 18)}</a>`).join("")}
         </div>
       </div>
 
@@ -247,14 +248,13 @@ const footer = () => `
         </ul>
       </div>
 
-      <div>
-        <h2 class="nk-footer__title">تواصل معنا</h2>
-        <ul class="nk-footer__list">
-          ${store.phone ? `<li><a href="tel:${store.phone}">${icon("phone", 14)} ${store.phone}</a></li>` : `<li><span>${icon("phone", 14)} —</span></li>`}
-          <li><a href="mailto:${store.email}">${icon("mail", 14)} ${store.email}</a></li>
-          ${store.whatsapp ? `<li><a href="${store.whatsapp}">${icon("whatsapp", 14)} واتساب</a></li>` : ""}
-          <li>${icon("pin", 14)} القاهرة · شحن لكل المحافظات</li>
-        </ul>
+      <div class="nk-footer__contact">
+        <span class="nk-footer__eyebrow">تواصل معنا</span>
+        <p class="nk-footer__lead">${esc(store.contactLead)}</p>
+        <a class="nk-footer__cta" href="mailto:${store.email}">${icon("mail", 17)} تواصل معنا</a>
+        <a class="nk-footer__mail" href="mailto:${store.email}">${store.email}</a>
+        <p class="nk-footer__reply">${icon("clock", 15)} ${esc(store.replyTime)}</p>
+        <p class="nk-footer__place">${icon("pin", 15)} القاهرة · شحن لكل المحافظات</p>
       </div>
 
       <div>
@@ -277,6 +277,32 @@ const footer = () => `
       </div>
     </div>
   </footer>`;
+
+/* --------------------------------------------------------------- contact */
+
+export const contactSection = () => `
+  <section class="nk-container nk-contact" aria-labelledby="nk-contact-title">
+    <div class="nk-contact__card">
+      <div class="nk-contact__intro">
+        <span class="nk-eyebrow nk-eyebrow--onDark">تواصل معنا</span>
+        <h2 class="nk-contact__title" id="nk-contact-title">عندك سؤال قبل ما تطلب؟</h2>
+        <p class="nk-contact__text">${esc(store.contactLead)}</p>
+        <p class="nk-contact__reply">${icon("clock", 16)} ${esc(store.replyTime)}</p>
+      </div>
+      <div class="nk-contact__side">
+        <a class="nk-btn nk-btn--light nk-btn--lg nk-contact__cta" href="mailto:${store.email}">${icon("mail", 18)} تواصل معنا</a>
+        <a class="nk-contact__mail" href="mailto:${store.email}">${store.email}</a>
+        <div class="nk-contact__socials">
+          ${store.socials
+            .map(
+              (s) =>
+                `<a href="${s.href}" aria-label="${esc(s.label)}" target="_blank" rel="noopener noreferrer">${icon(s.icon, 19)}<span>${esc(s.label)}</span></a>`
+            )
+            .join("")}
+        </div>
+      </div>
+    </div>
+  </section>`;
 
 /* --------------------------------------------------------------- layout */
 

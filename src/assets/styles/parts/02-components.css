@@ -53,6 +53,10 @@
 .nk-btn--gold { --_bg: var(--nk-gold); --_fg: #fff; }
 .nk-btn--gold:hover { --_bg: #9c701f; }
 
+/* a white button, for use on the dark contact card and the dark footer */
+.nk-btn--light { --_bg: #ffffff; --_fg: var(--nk-ink); }
+.nk-btn--light:hover { --_bg: var(--nk-sand); }
+
 .nk-btn--block { width: 100%; }
 .nk-btn--sm { min-height: 40px; padding: 9px 18px; font-size: var(--nk-fs-sm); }
 .nk-btn--lg { min-height: 54px; padding: 16px 32px; font-size: var(--nk-fs-md); }
