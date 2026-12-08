@@ -265,7 +265,7 @@ const footer = () => `
           <span class="nk-pay">ماستركارد</span>
           <span class="nk-pay">الدفع عند الاستلام</span>
         </div>
-        <p class="nk-footer__tax">الرقم الضريبي: ${store.taxNumber || "—"}</p>
+        ${store.taxNumber ? `<p class="nk-footer__tax">الرقم الضريبي: ${store.taxNumber}</p>` : ""}
         <p class="nk-footer__tax">جميع الأسعار تشمل ضريبة القيمة المضافة</p>
       </div>
     </div>
