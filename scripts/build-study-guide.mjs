@@ -9,6 +9,7 @@ import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { dirname, join, resolve } from "node:path";
+import { tmpdir } from "node:os";
 import puppeteer from "puppeteer-core";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -170,7 +171,7 @@ ${body}
 </body>
 </html>`;
 
-const tmpHtml = join(root, "docs", ".STUDY-GUIDE.html");
+const tmpHtml = join(tmpdir(), "STUDY-GUIDE.html");
 await writeFile(tmpHtml, html, "utf8");
 
 const browser = await puppeteer.launch({
